@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>인사업무관리</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="인사업무관리">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:-apple-system,"Noto Sans KR",sans-serif;
+       background:linear-gradient(#A063CA,#6E3CA0);color:#fff;text-align:center}
+  img{width:88px;height:88px;border-radius:20px}
+  a{color:#FBCFE8}
+</style>
+</head>
+<body>
+<div>
+  <img src="apple-touch-icon.png" alt="">
+  <p id="msg">플로브 인사업무관리</p>
+  <p id="tip" style="font-size:14px;opacity:.85">아이폰: 아래 공유 버튼 → <b>홈 화면에 추가</b></p>
+  <p><a id="go" href="https://script.google.com/macros/s/AKfycbwmix_0h7U_tGrI68gFM6UNz6nPU84koVnuX9lZYLC-hy8oIsCI7gTtA_Gl_ramFH2Rsg/exec">바로 열기</a></p>
+</div>
+<script>
+  // 홈 화면 아이콘으로 열었을 때만 바로 인사 시스템으로 넘어가요.
+  var homeApp = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (homeApp) {
+    document.getElementById('msg').textContent = '인사업무관리로 이동 중…';
+    document.getElementById('tip').style.display = 'none';
+    location.replace(document.getElementById('go').href);
+  }
+</script>
+</body>
+</html>
