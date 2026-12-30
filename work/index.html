@@ -25,6 +25,7 @@ if (KAKAO) {
 } else {
   // 홈 화면에 저장되는 주소에 표시를 붙여, 아이콘을 누르면 바로 앱이 열립니다
   history.replaceState(null, '', '?app=1');
+  document.getElementById('go').href = '?app=1'; // 열기도 이 화면 안에서 열어 로그인이 유지되게 합니다
   const L = /iPhone|iPad/.test(navigator.userAgent) ? ['공유 버튼(네모에 화살표)을 누르세요', '"홈 화면에 추가"를 누르세요', '"웹 앱으로 열기"를 켠 채 "추가"를 누르세요'] : ['삼성 인터넷 아래쪽 메뉴(≡)를 누르세요', '"현재 페이지 추가"를 누르세요', '"홈 화면"을 고르고 "추가"를 누르세요'];
   L.forEach(t => how.append(Object.assign(document.createElement('li'), { textContent: t })));
 }
